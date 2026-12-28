@@ -1,0 +1,17 @@
+name: test
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest], node: [20, 22, 24] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - run: node --test test/*.test.mjs
+      # The way people run it: packed, through npx, with an empty home folder.
+      - run: |
+          cd cli && npm pack --silent && mv my-agent-year-*.tgz /tmp/pkg.tgz && export HOME=$(mktemp -d) && cd ~ && mkdir -p .claude/projects/a
+          printf '{"timestamp":"2026-12-01T05:00:00Z","sessionId":"s","requestId":"r","message":{"id":"m","usage":{"input_tokens":1000,"output_tokens":200}}}\n' > .claude/projects/a/s.jsonl
+          npx --yes --package=/tmp/pkg.tgz my-agent-year | tee out.txt && grep -q '1,200' out.txt && grep -q '#d=' out.txt

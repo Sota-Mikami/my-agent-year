@@ -1,0 +1,19 @@
+name: A number looks wrong / 数字がおかしい
+description: The count does not match what you expected
+labels: [numbers]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please do not paste your result URL, the `--json` output or your exact numbers.** They describe your year. A rough size (\"about 10x too small\") is enough. / 結果の URL・`--json` の出力・正確な数字は貼らないでください。「10分の1くらい」で十分です。"
+  - type: dropdown
+    id: which
+    attributes: { label: "Which number? / どの数字", multiple: true, options: [Tokens (Claude Code), Tokens (Codex), Sessions, Commits, Lines added, PRs, Days with AI, The ring] }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What did you expect? / どうなるはずでしたか", placeholder: "Codex says unknown, but I used it every day since March." }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: "OS and Node.js version / OS と Node.js の版", placeholder: "macOS 26, Node 22.22" }
+    validations: { required: true }

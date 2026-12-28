@@ -1,0 +1,24 @@
+{
+  "name": "my-agent-year",
+  "version": "1.0.0",
+  "description": "Your 2026 with AI agents, counted on your own machine. No dependencies, nothing is uploaded.",
+  "type": "module",
+  "bin": {
+    "my-agent-year": "my-agent-year.mjs"
+  },
+  "files": [
+    "my-agent-year.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Sota Mikami",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sota-Mikami/my-agent-year.git",
+    "directory": "cli"
+  },
+  "homepage": "https://my-agent-year.pages.dev",
+  "bugs": "https://github.com/Sota-Mikami/my-agent-year/issues"
+}

@@ -1,0 +1,15 @@
+name: Something broke / 動かない
+description: An error, a blank page, or an image that does not save
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please do not paste your result URL or the `--json` output.** / 結果の URL と `--json` の出力は貼らないでください。"
+  - type: textarea
+    id: what
+    attributes: { label: "What happened? / 何が起きましたか" }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: "OS, Node.js version and browser / OS・Node.js の版・ブラウザ" }
+    validations: { required: true }
